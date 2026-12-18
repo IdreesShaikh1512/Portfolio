@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idrees Shaikh | Software, Data &amp; Cybersecurity</title>
+<meta name="claude:search" content="A personal portfolio site for a computer science student, built from flat solid colour blocks with a fixed left sidebar and a right scroll-progress rail. An animated hero blinks the name in Morse code, then sections cover experience, filterable skills, education and contact. Three project cards each have a live demo: a Morse code translator with a tap-to-blink decoder, a flight delay model metrics gauge, and a Byzantine fault tolerance voting simulation. Four colour themes can be switched from the sidebar.">
+<meta name="description" content="Portfolio of Idrees Shaikh, a final-year Computer Science &amp; Engineering student in Bengaluru working across software, data analysis, machine learning and cybersecurity.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Idrees Shaikh | Software, Data &amp; Cybersecurity">
+<meta property="og:description" content="Projects in computer vision, machine learning and cloud security, plus an interactive Morse code demo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){try{var p=localStorage.getItem('palette');if(p&&/^(cobalt|forest|grape|midnight)$/.test(p)){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="curtain-mark">IS</span></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- LEFT SIDEBAR -->
+<aside class="side" id="side" aria-label="Site navigation">
+  <a class="id" href="#hero" aria-label="Idrees Shaikh, home">
+    <span class="avatar" aria-hidden="true">IS</span>
+    <span class="id-txt"><strong>Idrees Shaikh</strong><small>CSE student · Bengaluru</small></span>
+  </a>
+  <nav class="side-nav" id="sideNav" aria-label="Sections">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#hero" data-m="H">Home</a>
+    <a href="#about" data-m="A">About</a>
+    <a href="#experience" data-m="E">Experience</a>
+    <a href="#skills" data-m="S">Skills</a>
+    <a href="#projects" data-m="P">Projects</a>
+    <a href="#education" data-m="E">Education</a>
+    <a href="#contact" data-m="C">Contact</a>
+  </nav>
+  <div class="side-block">
+    <p class="side-label" id="swLabel">Colour theme</p>
+    <div class="swatches" role="radiogroup" aria-labelledby="swLabel">
+      <button type="button" class="swatch" role="radio" aria-checked="true" aria-label="Cobalt" data-palette="cobalt"><i style="background:#2F4BFF"></i><i style="background:#FFD23F"></i><i style="background:#FF6B6B"></i><i style="background:#22D3A5"></i></button>
+      <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Forest" data-palette="forest"><i style="background:#0E7C5A"></i><i style="background:#F6D55C"></i><i style="background:#F2724B"></i><i style="background:#8EC9E8"></i></button>
+      <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Grape" data-palette="grape"><i style="background:#6A2EE0"></i><i style="background:#FFC93C"></i><i style="background:#FF5C93"></i><i style="background:#3DDC97"></i></button>
+      <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Midnight (dark)" data-palette="midnight"><i style="background:#3347E0"></i><i style="background:#FFD23F"></i><i style="background:#FF7A7A"></i><i style="background:#2EE6B0"></i></button>
+    </div>
+  </div>
+  <div class="side-block side-cta">
+    <span class="avail"><i></i>Open to entry-level roles</span>
+    <div class="side-btns">
+      <button type="button" class="side-btn js-copy">Copy email <span aria-hidden="true">⧉</span></button>
+      <a class="side-btn" href="https://www.linkedin.com/in/idrees-shaikh-646385376" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <button type="button" class="side-btn js-cmd">Quick nav <kbd>Ctrl K</kbd></button>
+    </div>
+  </div>
+</aside>
+
+<!-- MOBILE TOP BAR -->
+<header class="topbar">
+  <a class="id" href="#hero" aria-label="Idrees Shaikh, home"><span class="avatar" aria-hidden="true">IS</span><span class="id-txt"><strong>Idrees Shaikh</strong></span></a>
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+  </button>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<!-- RIGHT RAIL -->
+<aside class="rail" id="rail" aria-label="Page progress">
+  <span class="rail-pct mono" id="railPct" aria-hidden="true">0%</span>
+  <div class="rail-track" id="railTrack">
+    <i class="rail-fill" id="railFill"></i>
+    <a class="rail-dot" href="#hero" data-id="hero" aria-label="Home"><span>Home</span></a>
+    <a class="rail-dot" href="#about" data-id="about" aria-label="About"><span>About</span></a>
+    <a class="rail-dot" href="#experience" data-id="experience" aria-label="Experience"><span>Experience</span></a>
+    <a class="rail-dot" href="#skills" data-id="skills" aria-label="Skills"><span>Skills</span></a>
+    <a class="rail-dot" href="#projects" data-id="projects" aria-label="Projects"><span>Projects</span></a>
+    <a class="rail-dot" href="#education" data-id="education" aria-label="Education"><span>Education</span></a>
+    <a class="rail-dot" href="#contact" data-id="contact" aria-label="Contact"><span>Contact</span></a>
+  </div>
+  <button class="rail-up" id="toTop" type="button" aria-label="Back to top">↑</button>
+</aside>
+
+<div class="page">
+<main>
+
+<!-- HERO -->
+<section class="hero block block-a" id="hero">
+  <div class="shapes" aria-hidden="true">
+    <div class="shp s1"><i></i></div>
+    <div class="shp s2"><i></i></div>
+    <div class="shp s3"><i></i></div>
+    <div class="shp s4"><i></i></div>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow rise" style="--d:1.1s">Computer Science Engineering Student</p>
+      <h1 aria-label="Idrees Shaikh">
+        <span class="h1-line" aria-hidden="true"><span class="ch" style="--i:0">I</span><span class="ch" style="--i:1">d</span><span class="ch" style="--i:2">r</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">s</span></span>
+        <span class="h1-line second" aria-hidden="true"><span class="ch" style="--i:6">S</span><span class="ch" style="--i:7">h</span><span class="ch" style="--i:8">a</span><span class="ch" style="--i:9">i</span><span class="ch" style="--i:10">k</span><span class="ch" style="--i:11">h</span></span>
+      </h1>
+      <p class="hero-type rise" style="--d:1.5s">I build <span class="type-word" id="typeWord">machine learning models.</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-lede rise" style="--d:1.65s">Final-year B.E. student at B.M.S. College of Engineering, Bengaluru, working across software, data and cybersecurity. Python, SQL and data analysis by day, computer vision and cloud security by curiosity.</p>
+      <div class="hero-cta rise" style="--d:1.8s">
+        <a class="btn" href="#projects" data-magnet>See my projects <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn alt" href="#contact" data-magnet>Get in touch</a>
+      </div>
+      <ul class="facts rise" style="--d:1.95s" aria-label="Quick facts">
+        <li style="--r:-2deg"><span>Based in</span>Bengaluru, India</li>
+        <li style="--r:1.5deg"><span>Graduating</span>B.E. CSE, 2027</li>
+        <li style="--r:-1deg"><span>CGPA</span>7.7 / 10</li>
+        <li style="--r:2deg"><span>Internship</span>IIT Jammu, 2026</li>
+      </ul>
+    </div>
+
+    <aside class="signal card rise" style="--d:1.3s" id="signal" aria-label="My name in Morse code">
+      <div class="signal-top">
+        <span class="mono">Transmitting</span>
+        <span class="live"><i></i>on loop</span>
+      </div>
+      <div class="lamp-wrap">
+        <div class="lamp" id="lamp"></div>
+        <div class="lamp-ch" id="lampCh" aria-hidden="true">·</div>
+      </div>
+      <div class="morse-out" id="heroMorse" aria-hidden="true"></div>
+      <p class="signal-note">That is my name in Morse code. One of my projects, <a href="#morsevision">MorseVision</a>, turns eye blinks into text the same way.</p>
+      <div class="signal-actions">
+        <button class="btn small alt" id="heroSound" type="button" aria-pressed="false">Sound off</button>
+        <a class="btn small" href="#morsevision">Try it yourself</a>
+      </div>
+    </aside>
+  </div>
+  <div class="band" aria-hidden="true" data-words="Python|SQL|Java|C|Pandas|NumPy|OpenCV|Scikit-learn|Docker|AWS|Linux|MySQL|PostgreSQL|MongoDB|FastAPI|Streamlit|Git"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="section block block-bg" id="about">
+  <div class="wrap">
+    <header class="sec-head"><h2 data-split>About me</h2><div class="morse-rule reveal" data-word="about" aria-hidden="true"></div></header>
+    <div class="about-grid">
+      <div class="about-copy reveal-l">
+        <p>I'm a final-year Computer Science &amp; Engineering student at B.M.S. College of Engineering with hands-on experience in Python, SQL, data analysis and machine learning. I picked much of it up through a Data Science &amp; AI internship at IIT Jammu and through projects in computer vision and flight delay prediction.</p>
+        <p>I'm comfortable with Linux, networking fundamentals and Docker, and I'm building cybersecurity and cloud security skills through my final-year project on distributed threat detection and response.</p>
+        <p class="roles-label">Looking for entry-level roles as</p>
+        <ul class="roles">
+          <li>Software Engineer</li><li>Data Analyst</li><li>Cybersecurity Analyst</li>
+        </ul>
+      </div>
+      <div class="stats stagger">
+        <div class="stat card sa lift">
+          <div class="stat-n"><span data-count="7.7" data-decimals="1">7.7</span><small>/10</small></div>
+          <p>CGPA, B.E. Computer Science &amp; Engineering</p>
+        </div>
+        <div class="stat card sb lift">
+          <div class="stat-n"><span data-count="487832" data-decimals="0">487,832</span></div>
+          <p>historical flight records behind FlightIQ</p>
+        </div>
+        <div class="stat card sc lift">
+          <div class="stat-n"><span data-count="0.891" data-decimals="3">0.891</span></div>
+          <p>ROC-AUC of the selected delay prediction model</p>
+        </div>
+        <div class="stat card sd lift">
+          <div class="stat-n"><span data-count="3" data-decimals="0">3</span></div>
+          <p>projects, including a final-year team project in progress</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section block block-b" id="experience">
+  <div class="wrap">
+    <header class="sec-head"><h2 data-split>Experience</h2><div class="morse-rule reveal" data-word="work" aria-hidden="true"></div></header>
+    <div class="exp-grid">
+      <article class="timeline card reveal-l">
+        <div class="tl-line" aria-hidden="true"></div>
+        <div class="tl-item">
+          <span class="tl-node" aria-hidden="true"></span>
+          <div class="tl-head">
+            <div>
+              <h3>Summer Intern, Data Science &amp; Artificial Intelligence</h3>
+              <p class="tl-org">IIT Jammu</p>
+            </div>
+            <span class="pill mono">Jun 2026 – Jul 2026</span>
+          </div>
+          <ul class="ticks">
+            <li>Preprocessed data and performed exploratory data analysis and visualization in Python (Pandas, NumPy).</li>
+            <li>Built and evaluated machine learning models with Scikit-learn as part of AI-driven projects.</li>
+            <li>Collaborated with mentors on AI-driven projects and documented findings and analytical insights.</li>
+          </ul>
+          <div class="chips-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">EDA</span></div>
+        </div>
+      </article>
+      <aside class="cert card lift reveal-r">
+        <div class="cert-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M32 4 52 12v18c0 14-8.5 25-20 30C20.5 55 12 44 12 30V12L32 4Z"/><path d="m22 31 7 7 14-15"/></svg>
+        </div>
+        <p class="mono">Certification</p>
+        <h3>Nutanix Certified Associate 6</h3>
+        <p class="muted">Issued by Nutanix</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section block block-side" id="skills">
+  <div class="wrap">
+    <header class="sec-head"><h2 data-split>Skills</h2><div class="morse-rule reveal" data-word="skills" aria-hidden="true"></div></header>
+    <div class="skill-tools reveal">
+      <div class="cat-tabs" id="catTabs" role="group" aria-label="Filter skills by category">
+        <button type="button" class="on" data-cat="all">All</button>
+        <button type="button" data-cat="prog">Programming</button>
+        <button type="button" data-cat="data">Data Analytics</button>
+        <button type="button" data-cat="ml">ML &amp; AI</button>
+        <button type="button" data-cat="db">Databases</button>
+        <button type="button" data-cat="sec">Cybersecurity</button>
+        <button type="button" data-cat="cloud">Cloud</button>
+        <button type="button" data-cat="tools">Frameworks &amp; Tools</button>
+      </div>
+      <label class="search" for="skillQ"><span class="sr">Search skills</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="skillQ" type="search" placeholder="Search skills" autocomplete="off">
+      </label>
+    </div>
+    <div class="skill-board" id="skillBoard">
+      <div class="skill-row reveal-l" data-cat="prog"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Java</span><span class="chip">C</span></div></div>
+      <div class="skill-row reveal-l" data-cat="data"><h3>Data Analytics</h3><div class="chips"><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Microsoft Excel</span><span class="chip">Tableau</span><span class="chip">Data Cleaning</span><span class="chip">EDA</span></div></div>
+      <div class="skill-row reveal-l" data-cat="ml"><h3>Machine Learning &amp; AI</h3><div class="chips"><span class="chip">Scikit-learn</span><span class="chip">OpenCV</span></div></div>
+      <div class="skill-row reveal-l" data-cat="db"><h3>Databases</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span></div></div>
+      <div class="skill-row reveal-l" data-cat="sec"><h3>Cybersecurity</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Networking Fundamentals</span><span class="chip">SIEM Fundamentals</span><span class="chip">Threat Analysis</span></div></div>
+      <div class="skill-row reveal-l" data-cat="cloud"><h3>Cloud</h3><div class="chips"><span class="chip">AWS</span><span class="chip">Cloud Security</span><span class="chip">Containerized Applications</span></div></div>
+      <div class="skill-row reveal-l" data-cat="tools"><h3>Frameworks &amp; Tools</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">VS Code</span><span class="chip">Jupyter Notebook</span></div></div>
+    </div>
+    <p class="skill-count mono" id="skillCount" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section block block-bg" id="projects">
+  <div class="wrap">
+    <header class="sec-head"><h2 data-split>Projects</h2><div class="morse-rule reveal" data-word="build" aria-hidden="true"></div></header>
+    <p class="sec-sub reveal">Each project has a small live demo next to it. Go ahead and poke at them.</p>
+
+    <!-- MorseVision -->
+    <article class="project card clip" id="morsevision">
+      <div class="p-info">
+        <p class="p-kind mono">Computer vision · Assistive technology</p>
+        <h3>MorseVision</h3>
+        <p class="p-sub">Eye-Blink Morse Communication System</p>
+        <ul class="ticks">
+          <li>Built a low-cost, webcam-based assistive communication system that lets people with severe speech or motor impairments communicate through voluntary eye blinks, using only a standard laptop webcam.</li>
+          <li>Implemented real-time blink detection using MediaPipe FaceMesh landmarks and Eye Aspect Ratio (EAR), with user calibration and blink-duration timing to distinguish Morse dots (short) from dashes (long).</li>
+          <li>Decoded Morse sequences into English text with optional text-to-speech output, using a Flask backend and an HTML/CSS/JavaScript frontend.</li>
+        </ul>
+        <div class="chips-row"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Flask</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="p-demo" id="morseDemo">
+        <div class="demo-head">
+          <div class="seg" role="tablist" aria-label="Morse demo mode">
+            <button type="button" role="tab" id="tabSend" aria-selected="true" aria-controls="panelSend">Text to Morse</button>
+            <button type="button" role="tab" id="tabBlink" aria-selected="false" aria-controls="panelBlink" tabindex="-1">Blink it yourself</button>
+          </div>
+          <label class="check"><input type="checkbox" id="mSound" checked><span>Sound</span></label>
+        </div>
+
+        <div class="demo-panel" id="panelSend" role="tabpanel" aria-labelledby="tabSend">
+          <label class="field" for="mText"><span>Type a message</span>
+            <input id="mText" type="text" value="HELLO WORLD" maxlength="24" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="send-stage">
+            <div class="lamp small" id="mLamp" aria-hidden="true"></div>
+            <div class="morse-out" id="mOut" aria-live="off"></div>
+          </div>
+          <div class="controls">
+            <button type="button" class="btn small" id="mPlay">Play</button>
+            <label class="range" for="mWpm"><span>Speed</span><input id="mWpm" type="range" min="5" max="25" value="12"><output id="mWpmOut" for="mWpm">12 WPM</output></label>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="panelBlink" role="tabpanel" aria-labelledby="tabBlink" hidden>
+          <div class="blink-stage">
+            <button type="button" class="blink-pad" id="pad" aria-label="Blink pad. Hold for a dash, tap for a dot.">
+              <svg viewBox="0 0 120 80" aria-hidden="true">
+                <path class="eye-out" d="M6 40C24 14 46 6 60 6s36 8 54 34C96 66 74 74 60 74S24 66 6 40Z"/>
+                <circle class="eye-iris" cx="60" cy="40" r="19"/>
+                <circle class="eye-pupil" cx="60" cy="40" r="8"/>
+                <path class="eye-lid" d="M2 40C20 12 44 4 60 4s40 8 58 36C100 68 76 76 60 76S20 68 2 40Z"/>
+              </svg>
+            </button>
+            <div class="blink-read">
+              <div class="pending" id="pending" aria-hidden="true"></div>
+              <div class="cand" id="cand" aria-hidden="true"></div>
+              <div class="decoded" id="decoded" aria-live="polite"><span class="ph">Your message appears here</span></div>
+            </div>
+          </div>
+          <p class="hint">In MorseVision a blink replaces your press. Tap quickly for a dot, hold for a dash (over a quarter second), then pause to lock in the letter. You can also hold Space while the pad is focused.</p>
+          <div class="controls">
+            <button type="button" class="btn small alt" id="padSpace">Add space</button>
+            <button type="button" class="btn small alt" id="padBack">Delete</button>
+            <button type="button" class="btn small alt" id="padClear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- FlightIQ -->
+    <article class="project card clip flip c-c" id="flightiq">
+      <div class="p-info">
+        <p class="p-kind mono">Machine learning · Analytics platform</p>
+        <h3>FlightIQ</h3>
+        <p class="p-sub">Flight Delay Prediction &amp; Aviation Analytics Platform</p>
+        <ul class="ticks">
+          <li>Built a flight delay prediction model on ~487,832 historical flight records (Aug 2025 – Aug 2026), defining a delay as an arrival delay of 15+ minutes, with engineered features such as airline and route historical delay rates, airport congestion, distance, and departure date/time.</li>
+          <li>Compared Logistic Regression, Random Forest, and Gradient Boosting using 5-fold cross-validation and selected Gradient Boosting, reaching 84.7% accuracy, 82.1% precision, 80.4% recall, 81.2% F1-score, and 0.891 ROC-AUC.</li>
+          <li>Developed an interactive analytics platform (Next.js, React, TypeScript, Tailwind CSS, Recharts) with delay prediction, airline, airport, and route analytics, and model performance views.</li>
+        </ul>
+        <div class="chips-row"><span class="tag">Machine Learning</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">Recharts</span></div>
+      </div>
+      <div class="p-demo" id="iqDemo">
+        <div class="demo-head">
+          <p class="demo-title mono">Selected model: Gradient Boosting</p>
+          <span class="pill mono">5-fold CV</span>
+        </div>
+        <div class="iq-grid">
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 200 118" role="img" aria-label="Gauge showing the selected model metric" id="gaugeSvg">
+              <path class="g-track" d="M20 100A80 80 0 0 1 180 100" pathLength="100"/>
+              <path class="g-fill" id="gFill" d="M20 100A80 80 0 0 1 180 100" pathLength="100"/>
+            </svg>
+            <div class="g-read"><strong id="gVal">84.7%</strong><span id="gName">Accuracy</span></div>
+          </div>
+          <div class="metric-list" id="metricList" role="group" aria-label="Choose a metric"></div>
+        </div>
+        <p class="metric-desc" id="metricDesc" aria-live="polite"></p>
+        <div class="models" aria-label="Models compared">
+          <span class="model">Logistic Regression</span>
+          <span class="model">Random Forest</span>
+          <span class="model picked"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8"/></svg>Gradient Boosting</span>
+        </div>
+        <p class="features mono"><span>Engineered features</span> airline delay rate · route delay rate · airport congestion · distance · departure date/time</p>
+      </div>
+    </article>
+
+    <!-- Cyber-resilience -->
+    <article class="project card clip c-b" id="cyber">
+      <div class="p-info">
+        <p class="p-kind mono">Cloud security · Final-year team project <span class="status"><i></i>in progress</span></p>
+        <h3>Distributed Cyber-Resilience Platform</h3>
+        <p class="p-sub">For containerized cloud applications</p>
+        <ul class="ticks">
+          <li>Designing a multi-agent security architecture for cloud-hosted containerized applications, where independent security agents monitor activity and detect anomalous behavior so that no single component is a single point of failure.</li>
+          <li>Exploring Byzantine Fault Tolerance to resolve disagreements between security agents before automated responses such as isolating a suspected compromised container or service.</li>
+          <li>Proposed AWS implementation: CloudTrail and VPC Flow Log monitoring, ML-based anomaly detection, and real-time alerts (using services such as Lambda, EventBridge, and SNS).</li>
+        </ul>
+        <div class="chips-row"><span class="tag">AWS</span><span class="tag">CloudTrail</span><span class="tag">VPC Flow Logs</span><span class="tag">Lambda</span><span class="tag">EventBridge</span><span class="tag">SNS</span><span class="tag">Byzantine Fault Tolerance</span></div>
+      </div>
+      <div class="p-demo" id="bftDemo">
+        <div class="demo-head">
+          <p class="demo-title mono">Concept demo: agents vote before acting</p>
+          <div class="seg" role="group" aria-label="Number of agents">
+            <button type="button" data-n="4" class="on" aria-pressed="true">4 agents</button>
+            <button type="button" data-n="7" aria-pressed="false">7 agents</button>
+          </div>
+        </div>
+        <p class="hint tight">An anomaly is detected on the container. Honest agents vote to isolate it. Click an agent to compromise it, and see whether the group still decides correctly.</p>
+        <svg class="bft" id="bft" viewBox="0 0 360 300" role="group" aria-label="Agents connected to a suspicious container">
+          <g id="bftLinks"></g>
+          <g id="bftPackets"></g>
+          <g id="bftCenter" class="center">
+            <rect x="146" y="128" width="68" height="44" rx="0"/>
+            <text x="180" y="148" text-anchor="middle" class="c-title">container</text>
+            <text x="180" y="162" text-anchor="middle" class="c-state" id="cState">running</text>
+          </g>
+          <g id="bftAgents"></g>
+        </svg>
+        <div class="tally" id="tally">
+          <div class="t-row iso"><span>Isolate</span><div class="t-track"><i id="tIso"></i><b id="tQ1"></b></div><em id="tIsoN">0</em></div>
+          <div class="t-row allow"><span>Allow</span><div class="t-track"><i id="tAllow"></i><b id="tQ2"></b></div><em id="tAllowN">0</em></div>
+        </div>
+        <p class="bft-result" id="bftResult" aria-live="polite"></p>
+        <p class="bft-math mono" id="bftMath"></p>
+        <div class="controls">
+          <button type="button" class="btn small" id="bftRun">Run vote again</button>
+          <button type="button" class="btn small alt" id="bftReset">Reset agents</button>
+        </div>
+        <div class="pipeline" aria-label="Proposed AWS pipeline">
+          <p class="mono muted pipe-label">Proposed AWS pipeline</p>
+          <ol>
+            <li><strong>Monitor</strong><span>CloudTrail · VPC Flow Logs</span></li>
+            <li><strong>Detect</strong><span>ML-based anomaly detection</span></li>
+            <li><strong>Alert</strong><span>Lambda · EventBridge · SNS</span></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section block block-d" id="education">
+  <div class="wrap">
+    <header class="sec-head"><h2 data-split>Education</h2><div class="morse-rule reveal" data-word="learn" aria-hidden="true"></div></header>
+    <div class="edu-grid stagger">
+      <article class="edu card lift">
+        <div class="ring" style="--p:77">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-track" cx="60" cy="60" r="50" pathLength="100"/><circle class="r-fill" cx="60" cy="60" r="50" pathLength="100"/></svg>
+          <div class="ring-n"><strong>7.7</strong><span>CGPA /10</span></div>
+        </div>
+        <div class="edu-body">
+          <p class="mono muted">2023 – 2027 (Expected)</p>
+          <h3>Bachelor of Engineering, Computer Science &amp; Engineering</h3>
+          <p class="muted">B.M.S. College of Engineering, Bengaluru</p>
+        </div>
+      </article>
+      <article class="edu card lift">
+        <div class="ring" style="--p:90.16">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-track" cx="60" cy="60" r="50" pathLength="100"/><circle class="r-fill" cx="60" cy="60" r="50" pathLength="100"/></svg>
+          <div class="ring-n"><strong>90.16%</strong><span>Class XII</span></div>
+        </div>
+        <div class="edu-body">
+          <p class="mono muted">2021 – 2023</p>
+          <h3>Class XII</h3>
+          <p class="muted">Alva's PU College, Moodbidri, Karnataka</p>
+        </div>
+      </article>
+      <article class="edu card lift">
+        <div class="ring" style="--p:79.6">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-track" cx="60" cy="60" r="50" pathLength="100"/><circle class="r-fill" cx="60" cy="60" r="50" pathLength="100"/></svg>
+          <div class="ring-n"><strong>79.6%</strong><span>Class X</span></div>
+        </div>
+        <div class="edu-body">
+          <p class="mono muted">2020</p>
+          <h3>Class X</h3>
+          <p class="muted">International Indian School, Riyadh, Saudi Arabia</p>
+        </div>
+      </article>
+    </div>
+    <div class="coursework reveal">
+      <h3 class="mono">Relevant coursework</h3>
+      <div class="chips-row"><span class="tag">Data Structures &amp; Algorithms</span><span class="tag">Database Management Systems</span><span class="tag">Operating Systems</span><span class="tag">Computer Networks</span><span class="tag">Machine Learning</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="band alt rev" aria-hidden="true" data-words="Open to entry-level roles|Software Engineer|Data Analyst|Cybersecurity Analyst|Bengaluru, India"></div>
+
+<!-- CONTACT -->
+<section class="section block block-c" id="contact">
+  <div class="wrap">
+    <header class="sec-head"><h2 data-split>Contact</h2><div class="morse-rule reveal" data-word="hello" aria-hidden="true"></div></header>
+    <div class="contact-card card clip">
+      <h3>Let's build something. I'm looking for an entry-level Software Engineer, Data Analyst or Cybersecurity role.</h3>
+      <p class="muted">Based in Bengaluru, India. The fastest way to reach me is email.</p>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:idreesabdulrazaqshaikhpro1215@gmail.com" data-magnet>Email me</a>
+        <button class="btn alt js-copy" id="copyEmail" type="button" data-magnet>Copy email address</button>
+        <a class="btn alt" href="https://www.linkedin.com/in/idrees-shaikh-646385376" target="_blank" rel="noopener" data-magnet>LinkedIn</a>
+      </div>
+      <p class="mono email-line">idreesabdulrazaqshaikhpro1215@gmail.com</p>
+      <div class="hello">
+        <button class="lamp big" id="helloLamp" type="button" aria-label="Say hello in Morse code. Press to play."></button>
+        <div class="morse-out" id="helloMorse" aria-hidden="true"></div>
+        <p class="mono muted">Press the lamp to say hello in Morse</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer block block-side">
+  <div class="wrap foot-in">
+    <p>© 2026 Idrees Shaikh</p>
+    <p class="mono muted">·· −·· ·−· · · ··· <span class="sr">IDREES in Morse code</span></p>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+</div>
+
+<dialog class="cmd" id="cmd" aria-label="Quick navigation">
+  <div class="cmd-box">
+    <input id="cmdInput" type="text" placeholder="Jump to a section or run an action" autocomplete="off" aria-label="Search actions">
+    <ul id="cmdList" role="listbox" aria-label="Actions" data-lenis-prevent></ul>
+    <p class="cmd-foot mono">↑ ↓ to move · Enter to select · Esc to close</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
